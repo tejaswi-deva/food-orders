@@ -8,15 +8,18 @@ function App() {
 
   useEffect(() => {
     const fetchData = async () => {
-      const res = await getToken("E0323031", "474964", "SET A");
+      try {
+        const res = await getToken("E0323031", "474964", "SET A");
+        const dataset = await getDataset(res.token, res.dataUrl);
 
-      const dataset = await getDataset(res.token, res.dataUrl);
-
-      dispatch({
-        type: "SET_DATA",
-        payload: dataset,
-      });
-    };
+        dispatch({
+          type: "SET_DATA",
+          payload: dataset,
+        });
+        } catch (error) {
+          console.error(error);
+        }
+      };
 
     fetchData();
   }, []);
@@ -25,3 +28,4 @@ function App() {
 }
 
 export default App;
+
